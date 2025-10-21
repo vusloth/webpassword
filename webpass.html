@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Protected Link</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0;
+    font-family: Arial, sans-serif;
+  }
+
+  .container {
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+  }
+
+  label {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    color: #555;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 15px;
+    font-size: 1rem;
+    border: 1px solid #333;
+    border-radius: 8px;
+    box-sizing: border-box;
+  }
+
+  @media (max-width: 600px) {
+    input[type="text"] {
+      font-size: 1.2rem;
+      padding: 12px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <label for="passwordInput">Enter password</label>
+    <input type="text" id="passwordInput" autocomplete="off">
+  </div>
+
+  <script>
+    const correctPassword = "ChuNguyenVu31052007"; // Thay mật khẩu
+    const targetLink = "https://justpaste.it/justVu"; // Thay link
+
+    const input = document.getElementById("passwordInput");
+
+    input.addEventListener("input", function() {
+      if (input.value === correctPassword) {
+        window.location.href = targetLink;
+      }
+      // Nhập sai không làm gì
+    });
+  </script>
+</body>
+</html>
